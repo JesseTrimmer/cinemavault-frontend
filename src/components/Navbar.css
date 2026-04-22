@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap');
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  height: 70px;
+  background: rgba(5, 5, 12, 0.97);
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, #8a2be2, #00ff9d, #ff00ff, #00b8ff) 1;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 0 30px rgba(138, 43, 226, 0.2), 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.navbar-logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 900;
+  background: linear-gradient(90deg, #00ff9d, #00b8ff, #ff00ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-decoration: none;
+  letter-spacing: 3px;
+  animation: neonPulse 2s ease-in-out infinite, flicker 8s infinite;
+  filter: drop-shadow(0 0 10px rgba(0, 255, 157, 0.5));
+}
+
+.navbar-logo:hover {
+  animation: glitch 0.3s infinite, neonPulse 2s ease-in-out infinite;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 4px;
+}
+
+.navbar-links a {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.45);
+  text-decoration: none;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 8px 18px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  position: relative;
+  border: 1px solid transparent;
+}
+
+.navbar-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #00ff9d, #ff00ff);
+  transition: width 0.3s ease;
+}
+
+.navbar-links a:hover {
+  color: #fff;
+  border-color: rgba(0, 255, 157, 0.2);
+  background: rgba(0, 255, 157, 0.05);
+  text-shadow: 0 0 10px rgba(0, 255, 157, 0.5);
+}
+
+.navbar-links a:hover::after {
+  width: 80%;
+}
+
+.navbar-links a.active {
+  color: #00ff9d;
+  border-color: rgba(0, 255, 157, 0.3);
+  background: rgba(0, 255, 157, 0.08);
+  text-shadow: 0 0 15px rgba(0, 255, 157, 0.6);
+}
+
+.navbar-links a.active::after {
+  width: 80%;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.navbar-user {
+  font-family: 'Rajdhani', sans-serif;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+}
+
+.navbar-logout {
+  background: transparent;
+  border: 1px solid rgba(255, 0, 255, 0.3);
+  color: rgba(255, 0, 255, 0.7);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  padding: 7px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+.navbar-logout:hover {
+  border-color: #ff00ff;
+  color: #ff00ff;
+  box-shadow: 0 0 15px rgba(255, 0, 255, 0.3), inset 0 0 10px rgba(255, 0, 255, 0.05);
+  text-shadow: 0 0 10px rgba(255, 0, 255, 0.6);
+}

@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap');
+
+.people-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+
+.people-form {
+  background: #0f0f1a;
+  border: 1px solid rgba(0, 255, 157, 0.2);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 32px;
+  max-width: 500px;
+  animation: fadeIn 0.3s ease;
+}
+
+.people-form h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.9rem;
+  color: #00ff9d;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.emoji-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.emoji-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  width: 44px;
+  height: 44px;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emoji-btn:hover {
+  background: rgba(0, 255, 157, 0.1);
+  border-color: rgba(0, 255, 157, 0.3);
+  transform: scale(1.1);
+}
+
+.emoji-btn.active {
+  background: rgba(0, 255, 157, 0.15);
+  border-color: rgba(0, 255, 157, 0.5);
+  box-shadow: 0 0 10px rgba(0, 255, 157, 0.2);
+}
+
+.name-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.selected-emoji {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+}
+
+.name-row input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 157, 0.2);
+  border-radius: 6px;
+  padding: 12px 14px;
+  color: #fff;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.name-row input:focus {
+  outline: none;
+  border-color: rgba(0, 255, 157, 0.5);
+}
+
+.name-row input::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.save-person-btn {
+  background: linear-gradient(135deg, #00ff9d, #00b8ff);
+  border: none;
+  border-radius: 6px;
+  padding: 12px 20px;
+  color: #0a0a0f;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.save-person-btn:hover {
+  box-shadow: 0 0 15px rgba(0, 255, 157, 0.4);
+}
+
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.person-card {
+  background: #0f0f1a;
+  border: 1px solid rgba(0, 255, 157, 0.1);
+  border-radius: 12px;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.person-card:hover {
+  border-color: rgba(0, 255, 157, 0.3);
+  transform: translateY(-2px);
+}
+
+.person-emoji {
+  font-size: 2.5rem;
+}
+
+.person-name {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+}
+
+.remove-person {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: rgba(255, 100, 100, 0.4);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 4px;
+}
+
+.remove-person:hover {
+  color: #ff6b6b;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 80px 32px;
+  font-family: 'Rajdhani', sans-serif;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 1.1rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
