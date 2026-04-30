@@ -182,3 +182,249 @@
   color: rgba(255, 255, 255, 0.7);
   display: block;
 }
+
+.edit-btn {
+  width: 100%;
+  padding: 10px;
+  background: rgba(0, 255, 157, 0.08);
+  border: 1px solid rgba(0, 255, 157, 0.3);
+  border-radius: 6px;
+  color: #00ff9d;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.edit-btn:hover {
+  background: rgba(0, 255, 157, 0.15);
+  box-shadow: 0 0 15px rgba(0, 255, 157, 0.2);
+}
+
+.edit-form {
+  animation: fadeIn 0.3s ease;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.75rem;
+  color: rgba(0, 255, 157, 0.6);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.avg-label {
+  color: #ff00ff;
+  text-transform: none;
+  letter-spacing: 1px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(138, 43, 226, 0.25);
+  border-radius: 6px;
+  padding: 10px 14px;
+  color: #fff;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: rgba(0, 255, 157, 0.5);
+  box-shadow: 0 0 10px rgba(0, 255, 157, 0.1);
+}
+
+.form-group select option {
+  background: #0f0f1a;
+}
+
+.form-group textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.heart-rating {
+  display: flex;
+  gap: 4px;
+}
+
+.heart-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.6rem;
+  color: rgba(255, 0, 255, 0.2);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+  line-height: 1;
+}
+
+.heart-btn.small {
+  font-size: 1.2rem;
+}
+
+.heart-btn.filled {
+  color: #ff00ff;
+  text-shadow: 0 0 10px rgba(255, 0, 255, 0.6);
+}
+
+.heart-btn:hover {
+  color: #ff00ff;
+  transform: scale(1.2);
+}
+
+.people-select {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.person-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 7px 14px;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.person-btn.active {
+  background: rgba(138, 43, 226, 0.15);
+  border-color: rgba(138, 43, 226, 0.5);
+  color: #b36aff;
+}
+
+.save-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #00ff9d, #00b8ff, #8a2be2);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.save-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(0, 255, 157, 0.3);
+}
+
+.save-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.season-ratings-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.season-edit-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(138, 43, 226, 0.15);
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+
+.season-label {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+  width: 80px;
+  flex-shrink: 0;
+  letter-spacing: 1px;
+}
+
+.remove-season {
+  background: transparent;
+  border: none;
+  color: rgba(255, 100, 100, 0.4);
+  cursor: pointer;
+  font-size: 0.8rem;
+  margin-left: auto;
+  transition: color 0.2s ease;
+  padding: 4px;
+}
+
+.remove-season:hover {
+  color: #ff6b6b;
+}
+
+.add-season-btn {
+  background: rgba(138, 43, 226, 0.08);
+  border: 1px dashed rgba(138, 43, 226, 0.3);
+  border-radius: 6px;
+  padding: 10px;
+  color: rgba(179, 106, 255, 0.7);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.add-season-btn:hover {
+  background: rgba(138, 43, 226, 0.15);
+  border-color: rgba(138, 43, 226, 0.5);
+  color: #b36aff;
+}
+
+.season-ratings-view {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.season-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.season-hearts {
+  color: #ff00ff;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px rgba(255, 0, 255, 0.4);
+}
