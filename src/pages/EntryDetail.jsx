@@ -16,7 +16,7 @@ export default function EntryDetail() {
   const [people, setPeople] = useState([]);
   const [form, setForm] = useState({});
   const [seasonRatings, setSeasonRatings] = useState([]);
-
+  const [cast, setCast] = useState([]);
   useEffect(() => {
     Promise.all([
       API.get(`/api/entries/${id}`),
@@ -154,14 +154,25 @@ export default function EntryDetail() {
               )}
             </div>
             <button
-              className="edit-btn"
-              onClick={() => { setEditing(!editing); initForm(entry); }}
-            >
-              {editing ? '✕ Cancel Edit' : '✏ Edit Entry'}
-            </button>
-            <button className="delete-btn" onClick={handleDelete} disabled={deleting}>
-              {deleting ? 'Removing...' : '🗑 Remove from Vault'}
-            </button>
+               className="edit-btn"
+               onClick={async () => {
+              if (!editing) {
+              initForm(entry);
+      // Fetch cast from TMDB when opening edit mode
+              try {
+              const type = entry.type === 'show' ? 'tv' : 'movie';
+             const { getTMDBDetails } = await import('../services/tmdb');
+            const details = await getTMDBDetails(entry.tmdbId, type);
+            setCast(details.credits?.cast?.slice(0, 20) || []);
+          } catch {
+            setCast([]);
+          }
+    }
+    setEditing(!editing);
+  }}
+>
+  {editing ? '✕ Cancel Edit' : '✏ Edit Entry'}
+</button>
           </div>
 
           {/* Right Column */}
@@ -324,15 +335,27 @@ export default function EntryDetail() {
                   )}
 
                   {/* Favorite Character */}
-                  <div className="form-group">
-                    <label>Favorite Character</label>
-                    <input
-                      type="text"
-                      value={form.favoriteCharacter}
-                      onChange={(e) => setForm({...form, favoriteCharacter: e.target.value})}
-                      placeholder="Character name..."
-                    />
-                  </div>
+<div className="form-group">
+  <label>Favorite Character</label>
+  {cast.length > 0 ? (
+    <select
+      value={form.favoriteCharacter}
+      onChange={(e) => setForm({...form, favoriteCharacter: e.target.value})}
+    >
+      <option value="">Select character...</option>
+      {cast.map(c => (
+        <option key={c.id} value={c.character}>{c.character} ({c.name})</option>
+      ))}
+    </select>
+  ) : (
+    <input
+      type="text"
+      value={form.favoriteCharacter}
+      onChange={(e) => setForm({...form, favoriteCharacter: e.target.value})}
+      placeholder="Character name..."
+    />
+  )}
+</div>
 
                   {/* Date Started */}
                   {form.status !== 'watchlist' && (
